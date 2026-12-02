@@ -165,7 +165,7 @@ async fn server(config: Config, database: ConnectionManager) -> Result<()> {
 
     #[cfg(feature = "websocket")]
     {
-        rocket.mount("/api", api::websock::routes());
+        rocket = rocket.mount("/api", api::websock::routes());
     }
 
     if let Err(e) = rocket.launch().await {

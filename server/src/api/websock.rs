@@ -37,7 +37,7 @@ pub async fn agent<'a>(
                             Err(e) => {
                                 let _ = stream
                                     .send(Message::Text(
-                                        serde_json::to_string(&e.to_string()).unwrap(),
+                                        serde_json::to_string(&e.to_string()).unwrap().into(),
                                     ))
                                     .await;
                                 continue;
@@ -49,7 +49,9 @@ pub async fn agent<'a>(
                     _ => {
                         let _ = stream
                             .send(Message::Text(
-                                serde_json::to_string(&"Invalid message".to_string()).unwrap(),
+                                serde_json::to_string(&"Invalid message".to_string())
+                                    .unwrap()
+                                    .into(),
                             ))
                             .await;
                         continue;
