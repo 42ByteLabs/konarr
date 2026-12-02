@@ -2,7 +2,8 @@
 # but generate a final image to be used.
 
 # Build the Server
-FROM docker.io/library/rust:1.94-alpine as server 
+# rust-toolchain.toml selects Rust/Cargo 1.100.1 for compilation.
+FROM docker.io/library/rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 as server
 
 WORKDIR /app
 
@@ -10,9 +11,9 @@ COPY . .
 
 RUN apk add --no-cache pkgconf alpine-sdk openssl-dev perl musl-dev curl git && \
     rustup target add x86_64-unknown-linux-musl && \
-    cargo build -p konarr-server --release --target x86_64-unknown-linux-musl
+    cargo build --locked -p konarr-server --release --target x86_64-unknown-linux-musl
 
-FROM docker.io/library/rust:1.94-alpine as tools
+FROM docker.io/library/rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 as tools
 
 # Download all the tools install scripts
 RUN apk add --no-cache curl && \
@@ -55,4 +56,3 @@ COPY --from=tools /usr/local/toolcache/ /usr/local/toolcache
 ENTRYPOINT ["/app/konarr-server"]
 
 CMD ["--config", "/config/konarr.yml"]
-

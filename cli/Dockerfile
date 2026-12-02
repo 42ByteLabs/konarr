@@ -1,5 +1,6 @@
 # Build the Agent 
-FROM docker.io/library/rust:1.94-alpine as agent
+# rust-toolchain.toml selects Rust/Cargo 1.100.1 for compilation.
+FROM docker.io/library/rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 as agent
 
 WORKDIR /app
 
@@ -7,9 +8,9 @@ COPY . .
 
 RUN apk add --no-cache pkgconf alpine-sdk openssl-dev perl musl-dev && \
     rustup target add x86_64-unknown-linux-musl && \
-    cargo build -p konarr-cli -F agent --release --target x86_64-unknown-linux-musl
+    cargo build --locked -p konarr-cli -F agent --release --target x86_64-unknown-linux-musl
 
-FROM docker.io/library/rust:1.94-alpine as tools
+FROM docker.io/library/rust:1.100.0-alpine@sha256:8d0e82abfdf9a38071e07cabc5afba4ddbe077631a80e4e742a760c38beadc33 as tools
 
 # Download all the tools install scripts
 # TODO: Add SHA256 checks
