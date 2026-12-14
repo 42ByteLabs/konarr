@@ -78,10 +78,10 @@ tar = { version = "0.4", optional = true }
 
 # Database / Models
 geekorm = { version = "0.12", features = ["all", "semver", "libsql", "migrations"], optional = true }
-libsql = { version = "^0.9", optional = true }
+libsql = { version = "^0.10", optional = true }
 
 # SBOM
-purl = { version = "^0.1", features = ["serde"], optional = true }
+purl = { version = "^0.2", features = ["serde"], optional = true }
 serde_json = { version = "1.0", optional = true }
 sha2 = "0.11"
 semver = { version = "1.0", features = ["serde"], optional = true }
@@ -95,7 +95,7 @@ reqwest = { version = "0.13", features = ["json", "cookies"], optional = true }
 openssl = { version = "0.10", features = ["vendored"], optional = true }
 
 # Docker
-bollard = { version = "0.21", optional = true }
+bollard = { version = "0.22", optional = true }
 figment = { version = "0.10", features = ["env", "serde_yaml", "yaml"] }
 # Websockets
 tokio-tungstenite = { version = "0.30", features = ["url", "native-tls"], optional = true }
